@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diamond IT Solutions | Custom Software, Business Systems & AI · Sri Lanka</title>
+<meta name="description" content="Diamond IT Solutions builds custom business systems, web & mobile apps, websites and AI integrations for growing businesses in Sri Lanka: from paper to platform.">
+<meta property="og:title" content="Diamond IT Solutions">
+<meta property="og:description" content="Custom software, business systems and AI that move growing businesses from paper to platform.">
+<meta property="og:image" content="assets/logo.png">
+<meta name="theme-color" content="#12081f">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.className = "js"</script>
+<style>
+  :root{
+    --pink:#D41A57; --plum:#9C0057; --violet:#8E2690; --purple:#612A90;
+    --tint:#ff8fb3; --tint2:#c9a6ff;
+    --night:#12081f; --night2:#1a0d2c; --night3:#231338;
+    --ink:#1c0f2e; --text:#433a55; --muted:#6f6782;
+    --paper:#faf8fc; --line:#e8e1ef;
+    --dline:rgba(255,255,255,.08); --dtext:#b9afc8;
+    --grad:linear-gradient(120deg,var(--pink) 0%,var(--violet) 55%,var(--purple) 100%);
+    --display:"Plus Jakarta Sans",-apple-system,"Segoe UI",sans-serif;
+    --body:"Inter",-apple-system,"Segoe UI",sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+    --max:1200px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);color:var(--text);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+  h1,h2,h3,h4{font-family:var(--display);color:var(--ink);letter-spacing:-.025em;line-height:1.1}
+  .light{font-weight:300}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .label{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--plum);display:flex;align-items:center;gap:12px}
+  .label::before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+  .dark .label{color:var(--tint)}
+  .mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+
+  section{padding:120px 0;position:relative}
+  .dark{background:var(--night);color:var(--dtext)}
+  .dark h1,.dark h2,.dark h3,.dark h4{color:#fff}
+  .dots{background-image:radial-gradient(rgba(97,42,144,.13) 1px,transparent 1px);background-size:22px 22px}
+  .dark.dots,.dark .dots{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px)}
+  .paper{background-color:var(--paper)}
+
+  .head{max-width:680px;margin-bottom:64px}
+  .head h2{font-size:clamp(32px,4.4vw,52px);margin:18px 0 18px}
+  .head p{font-size:17px}
+  .head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .head.center .label{justify-content:center}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-family:var(--display);font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s;cursor:pointer;border:0}
+  .btn svg{width:16px;height:16px;transition:transform .2s}
+  .btn:hover svg{transform:translateX(3px)}
+  .btn-white{background:#fff;color:var(--ink)}
+  .btn-white:hover{box-shadow:0 10px 30px -8px rgba(212,26,87,.6)}
+  .btn-grad{background:var(--grad);color:#fff;box-shadow:0 10px 30px -10px rgba(212,26,87,.7)}
+  .btn-grad:hover{transform:translateY(-2px)}
+  .btn-line{border:1px solid rgba(255,255,255,.18);color:#fff;background:rgba(255,255,255,.03)}
+  .btn-line:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.07)}
+
+  /* NAV */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+  header.solid{background:rgba(18,8,31,.86);backdrop-filter:blur(14px) saturate(160%);border-color:var(--dline)}
+  .nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:12px;color:#fff;font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:.06em;line-height:1}
+  .brand img{height:32px;width:auto}
+  .brand small{display:block;font-family:var(--mono);font-size:9.5px;font-weight:400;letter-spacing:.32em;color:var(--dtext);margin-top:5px}
+  .links{display:flex;align-items:center;gap:34px;font-size:14.5px;color:#d9d0e5}
+  .links a:not(.btn):hover{color:#fff}
+  .links .btn{padding:10px 20px;font-size:14px}
+  .burger{display:none;background:none;border:0;color:#fff;cursor:pointer;padding:6px}
+  .burger svg{width:26px;height:26px}
+
+  /* HERO */
+  .hero{min-height:clamp(640px,100vh,940px);display:flex;flex-direction:column;justify-content:flex-end;padding:0;overflow:hidden}
+  .hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+  .hero .glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+  .hero .g1{width:620px;height:620px;right:-120px;top:40px;background:rgba(142,38,144,.35)}
+  .hero .g2{width:420px;height:420px;right:260px;top:300px;background:rgba(212,26,87,.22)}
+  .hero-inner{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;padding-top:150px;padding-bottom:90px}
+  .hero h1{font-size:clamp(40px,6.2vw,78px);margin:26px 0 28px;font-weight:700}
+  .hero p.sub{font-size:18px;max-width:560px;color:var(--dtext);margin-bottom:40px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .facets{width:100%;max-width:420px;margin-left:auto;animation:drift 9s ease-in-out infinite}
+  @keyframes drift{50%{transform:translateY(-16px) rotate(1.5deg)}}
+
+  .strip{position:relative;display:grid;grid-template-columns:repeat(3,1fr) 1.1fr;border-top:1px solid var(--dline);background:rgba(10,4,18,.55);backdrop-filter:blur(6px)}
+  .strip>div,.strip>a{padding:26px 28px;border-right:1px solid var(--dline)}
+  .strip .mono{color:var(--tint)}
+  .strip b{display:block;color:#fff;font-family:var(--display);font-weight:600;font-size:16px;margin:8px 0 2px}
+  .strip span{font-size:13px;color:#9c92ac}
+  .strip a{background:var(--grad);border-right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:filter .2s}
+  .strip a:hover{filter:brightness(1.1)}
+  .strip a .mono{color:rgba(255,255,255,.85)}
+  .strip a .circ{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.4);display:grid;place-items:center}
+  .strip a .circ svg{width:16px;height:16px;color:#fff}
+
+  /* ABOUT */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+  .about h2{font-size:clamp(32px,4.4vw,52px);margin:18px 0 24px}
+  .about p{margin-bottom:18px;font-size:16.5px}
+  .vm{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .vm>div{background:#fff;padding:32px}
+  .vm .mono{color:var(--plum)}
+  .vm h4{font-size:20px;margin:12px 0 8px;font-weight:600;line-height:1.3}
+  .vm p{font-size:15px;color:var(--muted);margin:0}
+  .values{display:flex;flex-wrap:wrap;gap:8px;padding:26px 32px}
+  .values span{font-size:13px;font-weight:500;padding:7px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
+
+  /* SERVICES */
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);background:#fff}
+  .svc>div{padding:40px 34px 44px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;transition:background .3s}
+  .svc>div::after{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--grad);transition:width .4s}
+  .svc>div:hover{background:#fdfbff}
+  .svc>div:hover::after{width:100%}
+  .svc .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
+  .svc .mono{color:var(--muted)}
+  .svc .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:#f6eff9;color:var(--violet)}
+  .svc .ic svg{width:22px;height:22px}
+  .svc h3{font-size:20px;margin-bottom:12px;font-weight:600}
+  .svc p{font-size:15px;color:var(--muted)}
+
+  /* PRODUCTS */
+  .prod{display:grid;grid-template-columns:340px 1fr;gap:28px;align-items:start}
+  .tabs{display:flex;flex-direction:column;border:1px solid var(--dline);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.02)}
+  .tab{all:unset;cursor:pointer;padding:18px 22px;border-bottom:1px solid var(--dline);display:flex;gap:16px;align-items:center;transition:background .2s}
+  .tab:last-child{border-bottom:0}
+  .tab .mono{color:#7d7190;font-size:11px}
+  .tab b{font-family:var(--display);color:#e9e2f2;font-weight:600;font-size:15.5px;display:block}
+  .tab small{font-size:12.5px;color:#8f84a1}
+  .tab:hover{background:rgba(255,255,255,.04)}
+  .tab.on{background:linear-gradient(90deg,rgba(212,26,87,.18),rgba(97,42,144,.08));box-shadow:inset 3px 0 0 var(--pink)}
+  .tab.on .mono{color:var(--tint)}
+  .tab:focus-visible{outline:2px solid var(--tint);outline-offset:-2px}
+  .panel{border:1px solid var(--dline);border-radius:22px;padding:48px;background:linear-gradient(160deg,var(--night3),var(--night2) 60%);position:relative;overflow:hidden;min-height:100%}
+  .panel::before{content:"";position:absolute;width:380px;height:380px;right:-120px;top:-140px;border-radius:50%;background:rgba(212,26,87,.16);filter:blur(70px)}
+  .js .panel{display:none}
+  .js .panel.on{display:block;animation:fade .45s ease}
+  .no-js .panel{margin-bottom:20px}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}}
+  .panel .mono{color:var(--tint)}
+  .panel h3{font-size:clamp(26px,3vw,36px);margin:14px 0 6px}
+  .panel h4{font-weight:300;font-size:20px;color:var(--dtext);margin-bottom:22px}
+  .panel p{font-size:16px;max-width:640px;position:relative}
+  .feat{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 28px;margin:32px 0 36px;position:relative}
+  .feat li{list-style:none;display:flex;gap:12px;align-items:center;font-size:15px;color:#e6deef}
+  .feat li::before{content:"";flex:none;width:7px;height:7px;transform:rotate(45deg);background:var(--grad)}
+
+  .ind{display:grid;grid-template-columns:repeat(6,1fr);margin-top:90px;border-top:1px solid var(--dline)}
+  .ind div{padding:26px 18px 0 0}
+  .ind .mono{color:var(--tint);font-size:10.5px}
+  .ind b{display:block;color:#fff;font-family:var(--display);font-weight:600;margin:10px 0 6px;font-size:15.5px}
+  .ind span{font-size:13px;color:#958aa6;line-height:1.5;display:block}
+
+  /* PROCESS */
+  .proc{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+  .steps{border-left:1px solid var(--line)}
+  .step{all:unset;display:block;cursor:pointer;padding:22px 0 22px 34px;position:relative;width:100%;box-sizing:border-box}
+  .step::before{content:"";position:absolute;left:-5px;top:30px;width:9px;height:9px;border-radius:50%;background:#fff;border:1px solid #c9bcd8;transition:.25s}
+  .step .mono{color:var(--muted)}
+  .step b{display:block;font-family:var(--display);font-size:22px;color:#b2a8bf;font-weight:600;margin:6px 0 0;transition:color .25s}
+  .step .d{display:block;max-height:0;overflow:hidden;color:var(--muted);transition:max-height .4s,margin .4s;font-size:15px}
+  .step.on::before{background:var(--pink);border-color:var(--pink);box-shadow:0 0 0 5px rgba(212,26,87,.15)}
+  .step.on .mono{color:var(--plum)}
+  .step.on b{color:var(--ink)}
+  .step.on .d{max-height:80px;margin-top:8px}
+  .no-js .step .d{max-height:none;margin-top:8px}
+  .step:focus-visible{outline:2px solid var(--plum);outline-offset:4px;border-radius:6px}
+  .bars{display:flex;gap:6px;margin:34px 0 0}
+  .bars i{flex:1;height:3px;border-radius:3px;background:var(--line);overflow:hidden;position:relative}
+  .bars i.done{background:var(--violet)}
+  .bars i.on::after{content:"";position:absolute;inset:0;background:var(--grad);transform-origin:left;animation:fill 4.5s linear forwards}
+  @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+  .why{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .why div{background:#fff;padding:26px 26px 28px}
+  .why .mono{color:var(--plum);font-size:10.5px}
+  .why b{display:block;font-family:var(--display);color:var(--ink);font-weight:600;font-size:16.5px;margin:10px 0 4px}
+  .why span{font-size:14px;color:var(--muted)}
+  .stack{margin-top:80px;padding-top:40px;border-top:1px solid var(--line);display:grid;grid-template-columns:200px 1fr;gap:30px;align-items:start}
+  .stack-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+  .stack-grid .mono{color:var(--plum);font-size:10.5px;display:block;margin-bottom:10px}
+  .stack-grid span{display:block;font-size:14.5px;color:var(--ink);font-weight:500;line-height:1.9}
+
+  /* CLIENTS */
+  .clients{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .client{border:1px solid var(--dline);border-radius:20px;padding:38px;background:rgba(255,255,255,.025);transition:border-color .3s,transform .3s;position:relative;overflow:hidden}
+  .client:hover{border-color:rgba(255,143,179,.35);transform:translateY(-3px)}
+  .client .mono{color:var(--tint)}
+  .client h3{font-size:24px;margin:14px 0 4px}
+  .client h4{font-weight:400;font-size:15px;color:#a99fba;margin-bottom:18px;font-family:var(--body);letter-spacing:0}
+  .client p{font-size:15px}
+  .client .tag{display:inline-flex;margin-top:22px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,143,179,.3);color:var(--tint)}
+
+  /* CONTACT */
+  .contact{display:grid;grid-template-columns:1fr 1.05fr;gap:70px;align-items:start}
+  .contact h2{font-size:clamp(34px,4.6vw,56px);margin:18px 0 22px}
+  .contact p.sub{font-size:17px;margin-bottom:40px;max-width:460px}
+  .clist{border-top:1px solid var(--line)}
+  .clist>*{display:grid;grid-template-columns:120px 1fr;padding:20px 0;border-bottom:1px solid var(--line);font-size:15.5px;color:var(--ink)}
+  .clist .mono{color:var(--muted);padding-top:3px}
+  .clist a:hover{color:var(--pink)}
+  form{background:var(--night);border-radius:24px;padding:42px;display:grid;grid-template-columns:1fr 1fr;gap:18px;position:relative;overflow:hidden}
+  form::before{content:"";position:absolute;width:300px;height:300px;right:-100px;top:-120px;border-radius:50%;background:rgba(212,26,87,.28);filter:blur(70px)}
+  form .full{grid-column:1/-1}
+  form label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tint2);position:relative}
+  form input,form select,form textarea{display:block;width:100%;margin-top:8px;padding:13px 15px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#fff;font:inherit;font-family:var(--body);font-size:15px;letter-spacing:0;text-transform:none;transition:border-color .2s,background .2s}
+  form select option{color:var(--ink)}
+  form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--tint);background:rgba(255,255,255,.07)}
+  form textarea{min-height:120px;resize:vertical}
+  form .row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;position:relative}
+  form small{font-size:12.5px;color:#9c92ac}
+
+  /* FOOTER */
+  footer{background:#0c0516;color:#9c92ac;padding:80px 0 34px;font-size:14.5px}
+  .fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:56px;border-bottom:1px solid var(--dline)}
+  .fgrid p{max-width:320px;margin-top:20px;line-height:1.7}
+  .fgrid h5{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--tint);margin-bottom:18px}
+  .fgrid ul{list-style:none;display:grid;gap:10px}
+  .fgrid a:hover{color:#fff}
+  .fbot{display:flex;justify-content:space-between;align-items:center;padding-top:28px;gap:20px;flex-wrap:wrap;font-size:13px}
+  .totop{width:40px;height:40px;border-radius:50%;border:1px solid var(--dline);display:grid;place-items:center;color:#fff}
+  .totop:hover{border-color:var(--tint)}
+  .totop svg{width:16px;height:16px}
+
+  .wa{position:fixed;right:24px;bottom:24px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.45);transition:transform .2s}
+  .wa:hover{transform:scale(1.08)}
+  .wa svg{width:28px;height:28px;color:#fff}
+
+  .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .js .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.facets{animation:none}.bars i.on::after{animation:none;transform:none}}
+
+  @media (max-width:1060px){
+    .hero-inner{grid-template-columns:1fr}
+    .facets{display:none}
+    .strip{grid-template-columns:repeat(2,1fr)}
+    .strip>div:nth-child(2){border-right:0}
+    .strip>*{border-bottom:1px solid var(--dline)}
+    .about,.proc,.contact{grid-template-columns:1fr;gap:50px}
+    .svc{grid-template-columns:repeat(2,1fr)}
+    .prod{grid-template-columns:1fr}
+    .tabs{flex-direction:row;overflow-x:auto;scrollbar-width:none}
+    .tab{border-bottom:0;border-right:1px solid var(--dline);flex:none}
+    .tab small{display:none}
+    .ind{grid-template-columns:repeat(3,1fr);row-gap:30px}
+    .stack{grid-template-columns:1fr}
+    .stack-grid{grid-template-columns:repeat(3,1fr)}
+    .fgrid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:760px){
+    section{padding:84px 0}
+    .wrap{padding:0 20px}
+    .links{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:20px;padding:26px 20px 30px;background:rgba(18,8,31,.97);border-bottom:1px solid var(--dline)}
+    .links.open{display:flex}
+    header.menu{background:rgba(18,8,31,.97)}
+    .burger{display:block}
+    .hero-inner{padding-top:130px;padding-bottom:60px}
+    .strip{grid-template-columns:1fr}
+    .strip>div{border-right:0}
+    .svc,.clients,.why,.feat{grid-template-columns:1fr}
+    .ind{grid-template-columns:repeat(2,1fr)}
+    .stack-grid{grid-template-columns:repeat(2,1fr)}
+    .panel{padding:32px 24px}
+    form{grid-template-columns:1fr;padding:30px 22px}
+    .clist>*{grid-template-columns:90px 1fr}
+    .fgrid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="Diamond IT Solutions home"><img src="assets/logo.png" alt=""><div>DIAMOND<small>IT SOLUTIONS</small></div></a>
+    <nav class="links" id="links">
+      <a href="#services">Services</a>
+      <a href="#products">Products</a>
+      <a href="#process">Process</a>
+      <a href="#clients">Clients</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="btn btn-white">Get a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero dark dots">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <div class="label reveal">Software · Systems · AI, built in Sri Lanka</div>
+      <h1 class="reveal">Business software,<br><span class="light grad-text">shaped around</span><br>how you work.</h1>
+      <p class="sub reveal">We turn paper forms, spreadsheets and manual processes into secure, reliable digital systems: designed with you, built by a hands-on team, and supported long after go-live.</p>
+      <div class="cta reveal">
+        <a href="#contact" class="btn btn-white">Start your project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#products" class="btn btn-line">See our products</a>
+      </div>
+    </div>
+    <svg class="facets reveal" viewBox="-60 -80 640 560" aria-hidden="true">
+      <defs>
+        <linearGradient id="fl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fb3"/><stop offset="1" stop-color="#c9a6ff"/></linearGradient>
+        <radialGradient id="fg"><stop offset="0" stop-color="#D41A57" stop-opacity=".35"/><stop offset="1" stop-color="#612A90" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="258" cy="200" r="270" fill="url(#fg)"/>
+      <g fill="none" stroke="url(#fl)" stroke-width="1" opacity=".35">
+        <circle cx="258" cy="200" r="275" stroke-dasharray="2 7"/>
+        <circle cx="258" cy="200" r="225"/>
+      </g>
+      <g>
+        <polygon points="10,135 120,25 230,135" fill="#D41A57"/>
+        <polygon points="10,135 230,135 120,245" fill="#8E2690"/>
+        <polygon points="165,10 390,10 275,125" fill="#9C0057"/>
+        <polygon points="275,125 390,10 390,240" fill="#D41A57"/>
+        <polygon points="390,10 505,125 390,240" fill="#9C0057"/>
+        <polygon points="148,272 262,160 262,388" fill="#612A90"/>
+        <polygon points="262,160 375,275 262,388" fill="#8E2690"/>
+        <polygon points="262,388 375,275 490,388" fill="#612A90"/>
+      </g>
+      <g fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.2" stroke-linejoin="round">
+        <polygon points="10,135 120,25 230,135 120,245"/>
+        <polygon points="165,10 390,10 505,125 390,240 275,125"/>
+        <polygon points="148,272 262,160 375,275 490,388 262,388"/>
+      </g>
+      <g fill="#ff8fb3"><circle cx="-10" cy="300" r="4"/><circle cx="520" cy="10" r="3"/><circle cx="540" cy="330" r="4"/><circle cx="60" cy="-30" r="3"/></g>
+    </svg>
+  </div>
+  <div class="wrap" style="padding:0">
+    <div class="strip">
+      <div><div class="mono">01 // Delivery</div><b>Core systems in 6–8 weeks</b><span>Phased, with demos every sprint</span></div>
+      <div><div class="mono">02 // Coverage</div><b>Six industries served</b><span>Hospitality, labs, F&amp;B, pharmacy &amp; more</span></div>
+      <div><div class="mono">03 // Access</div><b>Talk to your developers</b><span>No account-manager layers</span></div>
+      <a href="#contact"><div><div class="mono">Free consultation</div><b>Tell us what you need</b></div><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="paper dots">
+  <div class="wrap about">
+    <div class="reveal">
+      <div class="label">Who we are</div>
+      <h2>Practical software for <span class="light">real-world operations.</span></h2>
+      <p>Diamond IT Solutions is a Sri Lankan software company that designs and builds business-ready systems for organisations that want to work faster, smarter and with full control over their data.</p>
+      <p>From production planning on a bakery floor, to sample tracking in an accredited laboratory, to billing at a pharmacy counter, every solution we deliver is shaped around how our client actually works, not the other way round.</p>
+      <p>As a lean, hands-on team, you work directly with the people writing your code. That means faster decisions, honest timelines, budget-friendly pricing and support from engineers who know your system inside out.</p>
+    </div>
+    <div class="vm reveal">
+      <div><div class="mono">Vision</div><h4>To be the most trusted technology partner for growing businesses in Sri Lanka and the region.</h4><p>Enterprise-grade software, accessible to every business whatever its size.</p></div>
+      <div><div class="mono">Mission</div><h4>To digitise real-world operations with reliable, secure and affordable software.</h4><p>Measurable value through close collaboration, clear communication and quality engineering.</p></div>
+      <div class="values" style="background:#fff"><span>Client first</span><span>Integrity</span><span>Quality</span><span>Ownership</span><span>Innovation</span><span>Partnership</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="label">What we do</div>
+      <h2>End-to-end engineering, <span class="light">from workshop to go-live.</span></h2>
+      <p>One team for the whole journey: requirements, design, development, integration, hosting and ongoing support.</p>
+    </div>
+    <div class="svc reveal">
+      <div><div class="top"><span class="mono">01</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h5M7 12h8"/></svg></span></div><h3>Custom Enterprise Software</h3><p>Web-based business systems built around your workflows, with approvals, role-based access, audit trails, dashboards and automated PDF reports.</p></div>
+      <div><div class="top"><span class="mono">02</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span></div><h3>Web &amp; Mobile Apps</h3><p>Responsive web apps, customer portals and mobile apps for field teams, with GPS capture, photos, QR scanning and e-signatures.</p></div>
+      <div><div class="top"><span class="mono">03</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span></div><h3>Websites &amp; E-commerce</h3><p>Fast, mobile-first corporate websites and online stores with SEO foundations, hosting, SSL and easy content management.</p></div>
+      <div><div class="top"><span class="mono">04</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.3 11l9.4-4.8M7.3 13l9.4 4.8"/></svg></span></div><h3>System Integration &amp; APIs</h3><p>Connect your systems to ERP (e.g. SAP), payment gateways, SMS and email so data flows without re-entry.</p></div>
+      <div><div class="top"><span class="mono">05</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg></span></div><h3>AI Integration &amp; Cloud</h3><p>AI assistants, document automation and forecasting, plus secure cloud or on-premise hosting sized to your users and budget.</p></div>
+      <div><div class="top"><span class="mono">06</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span></div><h3>Support &amp; Maintenance</h3><p>Post-launch warranty, monthly support plans, enhancements and user training, with direct developer access.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="dark dots">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="label">Our products</div>
+      <h2>Proven platforms, <span class="light">configured for you.</span></h2>
+      <p>Ready-to-deploy solutions we tailor to each client's operations, so you go live faster without settling for off-the-shelf limits.</p>
+    </div>
+    <div class="prod reveal">
+      <div class="tabs" role="tablist">
+        <button class="tab on" role="tab" data-p="0"><span class="mono">01</span><span><b>StayFlow</b><small>Hospitality ERP &amp; QR concierge</small></span></button>
+        <button class="tab" role="tab" data-p="1"><span class="mono">02</span><span><b>LabTrack</b><small>Laboratory information system</small></span></button>
+        <button class="tab" role="tab" data-p="2"><span class="mono">03</span><span><b>ProPlan</b><small>Production planning</small></span></button>
+        <button class="tab" role="tab" data-p="3"><span class="mono">04</span><span><b>Nexus AI</b><small>AI integration</small></span></button>
+        <button class="tab" role="tab" data-p="4"><span class="mono">05</span><span><b>PharmaCare</b><small>Pharmacy POS &amp; inventory</small></span></button>
+        <button class="tab" role="tab" data-p="5"><span class="mono">06</span><span><b>AutoServe</b><small>Vehicle service centres</small></span></button>
+        <button class="tab" role="tab" data-p="6"><span class="mono">07</span><span><b>WebStudio</b><small>Websites &amp; e-commerce</small></span></button>
+      </div>
+      <div>
+        <div class="panel on"><div class="mono">Hotels · Resorts · Restaurants</div><h3>StayFlow</h3><h4>Cloud hospitality ERP &amp; QR digital concierge</h4>
+          <p>Guests scan a QR code in their room or at a table to order food, request housekeeping, book tours or arrange transport from their phone browser, with no app download. Staff manage every request, kitchen order, stock item and checkout bill in real time from one dashboard.</p>
+          <ul class="feat"><li>Room &amp; table QR ordering</li><li>Check-in / check-out</li><li>Housekeeping, spa &amp; tours</li><li>Kitchen display queue</li><li>Guest folio &amp; tax invoice PDF</li><li>Automatic stock deduction</li><li>Multi-property &amp; multi-currency</li><li>English · Sinhala · Tamil</li></ul>
+          <a href="#contact" class="btn btn-white">Ask about StayFlow <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="panel"><div class="mono">Testing labs · Environmental · Quality control</div><h3>Diamond LabTrack</h3><h4>Laboratory information management system</h4>
+          <p>Digitises the full lab lifecycle: request intake and CRF, sample registration with QR labels, field and environmental sampling with GPS and photos, chemist allocation, result entry, dual e-approval and final report generation.</p>
+          <ul class="feat"><li>Digital CRF</li><li>QR sample labels</li><li>Chain of custody</li><li>GPS site maps</li><li>Dual e-signatures</li><li>Full audit trail</li><li>Automatic PDF reports</li></ul>
+          <a href="#contact" class="btn btn-white">Ask about LabTrack <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="panel"><div class="mono">Food &amp; beverage · Bakery · Manufacturing</div><h3>Diamond ProPlan</h3><h4>Production planning system</h4>
+          <p>Plans daily production from outlet orders and sales forecasts, converts them into batch plans and raw-material requirements, and tracks what was produced, dispatched and wasted, all in one place.</p>
+          <ul class="feat"><li>Outlet order consolidation</li><li>Recipe / BOM management</li><li>Batch &amp; shift planning</li><li>Raw material requirements</li><li>Dispatch tracking</li><li>Wastage reports</li><li>Management dashboard</li></ul>
+          <a href="#contact" class="btn btn-white">Ask about ProPlan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="panel"><div class="mono">All industries · Automation · Analytics</div><h3>Diamond Nexus AI</h3><h4>AI integration solutions</h4>
+          <p>Brings AI into the systems you already use: smart assistants for customers and staff, automatic reading of invoices and documents, demand forecasting and plain-language business reports, all connected securely to your own data.</p>
+          <ul class="feat"><li>AI chat assistants</li><li>Document &amp; invoice extraction</li><li>Demand forecasting</li><li>Smart reports &amp; insights</li><li>WhatsApp / web chatbots</li><li>Workflow automation</li></ul>
+          <a href="#contact" class="btn btn-white">Ask about Nexus AI <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="panel"><div class="mono">Pharmacies · Healthcare retail</div><h3>Diamond PharmaCare</h3><h4>Pharmacy POS &amp; inventory</h4>
+          <p>Fast point-of-sale billing with batch and expiry tracking, supplier purchasing, stock alerts and daily sales reporting, designed for busy pharmacy counters.</p>
+          <ul class="feat"><li>POS billing</li><li>Batch &amp; expiry control</li><li>Low-stock alerts</li><li>Supplier GRN</li><li>Sales &amp; profit reports</li></ul>
+          <a href="#contact" class="btn btn-white">Ask about PharmaCare <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="panel"><div class="mono">Auto care · Service stations · Workshops</div><h3>Diamond AutoServe</h3><h4>Vehicle service centre management</h4>
+          <p>Manages bookings, job cards, service history, parts usage and invoicing for vehicle service centres, with SMS reminders that bring customers back for their next service.</p>
+          <ul class="feat"><li>Online / walk-in booking</li><li>Digital job cards</li><li>Vehicle history</li><li>Parts &amp; inventory</li><li>Invoicing</li><li>SMS reminders</li></ul>
+          <a href="#contact" class="btn btn-white">Ask about AutoServe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="panel"><div class="mono">All industries</div><h3>Diamond WebStudio</h3><h4>Websites &amp; e-commerce</h4>
+          <p>Professional corporate websites and online stores with mobile-first design, payment gateway integration and an easy admin panel to manage content and orders.</p>
+          <ul class="feat"><li>Responsive design</li><li>CMS admin panel</li><li>Online payments</li><li>SEO-ready</li><li>Hosting &amp; SSL</li></ul>
+          <a href="#contact" class="btn btn-white">Ask about WebStudio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </div>
+
+    <div class="ind reveal">
+      <div><span class="mono">01 // Sector</span><b>Food &amp; Beverage</b><span>Production planning, recipe/BOM, dispatch &amp; wastage</span></div>
+      <div><span class="mono">02 // Sector</span><b>Hospitality</b><span>Hotel &amp; restaurant ERP, QR ordering &amp; concierge</span></div>
+      <div><span class="mono">03 // Sector</span><b>Laboratories</b><span>LIMS, sample tracking, environmental sampling</span></div>
+      <div><span class="mono">04 // Sector</span><b>Healthcare</b><span>Pharmacy POS, batch/expiry inventory, suppliers</span></div>
+      <div><span class="mono">05 // Sector</span><b>Automotive</b><span>Service bookings, job cards, parts &amp; invoicing</span></div>
+      <div><span class="mono">06 // Sector</span><b>Retail &amp; SMEs</b><span>Custom systems, websites &amp; e-commerce</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="paper dots">
+  <div class="wrap">
+    <div class="proc">
+      <div class="reveal">
+        <div class="label">How we work</div>
+        <h2 style="font-size:clamp(32px,4.4vw,52px);margin:18px 0 18px">Five clear phases. <span class="light">No surprises.</span></h2>
+        <p style="font-size:17px;margin-bottom:30px">You stay involved at every step, with working software to review at each stage.</p>
+        <div class="steps" id="steps">
+          <button class="step on"><span class="mono">Phase 01</span><b>Discover</b><span class="d">Requirement workshops and scope confirmation, so everyone agrees on what success looks like.</span></button>
+          <button class="step"><span class="mono">Phase 02</span><b>Design</b><span class="d">Workflows, UI screens and report formats, reviewed with your team before a line of code.</span></button>
+          <button class="step"><span class="mono">Phase 03</span><b>Build</b><span class="d">Agile sprints with regular demos, so you see progress and steer as we go.</span></button>
+          <button class="step"><span class="mono">Phase 04</span><b>Test &amp; Train</b><span class="d">User acceptance testing, documentation and hands-on training for your staff.</span></button>
+          <button class="step"><span class="mono">Phase 05</span><b>Go-Live &amp; Support</b><span class="d">Deployment, warranty period and ongoing care from the same team that built it.</span></button>
+        </div>
+        <div class="bars" id="bars"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="reveal">
+        <div class="label" style="margin-bottom:24px">Why Diamond</div>
+        <div class="why">
+          <div><span class="mono">01</span><b>Budget-friendly</b><span>Without compromising core quality.</span></div>
+          <div><span class="mono">02</span><b>Fast delivery</b><span>Typical core systems in 6–8 weeks.</span></div>
+          <div><span class="mono">03</span><b>Direct developer access</b><span>No layers between you and your build.</span></div>
+          <div><span class="mono">04</span><b>Flexible by design</b><span>Workflows, dashboards and reports fit to you.</span></div>
+          <div><span class="mono">05</span><b>Strong after-service</b><span>Warranty plus monthly support plans.</span></div>
+          <div><span class="mono">06</span><b>Integration-ready</b><span>QR, SMS/email, portals and SAP.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="stack reveal">
+      <div><div class="label">Technology</div></div>
+      <div class="stack-grid">
+        <div><span class="mono">Frontend</span><span>React</span><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span></div>
+        <div><span class="mono">Backend</span><span>Node.js</span><span>Laravel / PHP</span><span>REST APIs</span></div>
+        <div><span class="mono">Mobile</span><span>Flutter</span><span>React Native</span><span>PWA</span></div>
+        <div><span class="mono">Data</span><span>PostgreSQL</span><span>MySQL</span><span>Firebase</span></div>
+        <div><span class="mono">Cloud &amp; DevOps</span><span>AWS</span><span>DigitalOcean</span><span>Docker</span><span>Linux / Nginx</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients" class="dark">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="label">Client work</div>
+      <h2>Trusted by businesses <span class="light">across Sri Lanka.</span></h2>
+    </div>
+    <div class="clients">
+      <div class="client reveal"><div class="mono">Hospitality · Ahangama</div><h3>Luminara Sky Lounge</h3><h4>QR digital concierge &amp; restaurant operations</h4><p>Implemented StayFlow so guests order food and request services by scanning a QR code from their phone, while staff manage orders, the kitchen queue, stock and billing in real time from one dashboard.</p><span class="tag">StayFlow</span></div>
+      <div class="client reveal"><div class="mono">Food &amp; Beverage · Bakery</div><h3>BreadTalk</h3><h4>Smarter production planning for a bakery chain</h4><p>A production planning solution that consolidates outlet requirements into daily plans, giving the team clear visibility of what to bake, when and with which ingredients, while reducing manual effort and wastage.</p><span class="tag">Production planning</span></div>
+      <div class="client reveal"><div class="mono">Healthcare · Pharmacy</div><h3>Ja-Ela Nawa Osusala</h3><h4>Digital operations for a community pharmacy</h4><p>A software solution supporting day-to-day pharmacy operations, helping the team serve customers faster and keep better control of their records.</p><span class="tag">Business solution</span></div>
+      <div class="client reveal"><div class="mono">Automotive · Wattala</div><h3>Spot Auto Care</h3><h4>Streamlined service centre management</h4><p>A solution for a vehicle service centre to organise customer and service information and support smoother daily operations.</p><span class="tag">Business solution</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="paper dots">
+  <div class="wrap contact">
+    <div class="reveal">
+      <div class="label">Contact</div>
+      <h2>Let's build something <span class="light grad-text">brilliant.</span></h2>
+      <p class="sub">Tell us about your business and what you'd like to improve. We'll come back with ideas, a clear plan and an honest quote.</p>
+      <div class="clist">
+        <a href="mailto:diamond.a.itsolutions@gmail.com"><span class="mono">Email</span><span>diamond.a.itsolutions@gmail.com</span></a>
+        <div><span class="mono">Phone</span><span><a href="tel:+94768331784">+94 76 833 1784</a><br><a href="tel:+94769027227">+94 76 902 7227</a></span></div>
+        <a href="https://wa.me/94768331784" target="_blank" rel="noopener"><span class="mono">WhatsApp</span><span>Chat with us &rarr;</span></a>
+        <div><span class="mono">Office</span><span>No. 16B, Grayline Park, 3rd Lane,<br>Ekala, Sri Lanka</span></div>
+      </div>
+    </div>
+    <form id="quote" class="reveal">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Company<input name="company" autocomplete="organization"></label>
+      <label>Email or phone<input name="contact" required></label>
+      <label>Interested in
+        <select name="need">
+          <option>Custom business system</option>
+          <option>Website / e-commerce</option>
+          <option>Web or mobile app</option>
+          <option>StayFlow</option>
+          <option>LabTrack</option>
+          <option>ProPlan</option>
+          <option>Nexus AI</option>
+          <option>PharmaCare</option>
+          <option>AutoServe</option>
+          <option>Something else</option>
+        </select>
+      </label>
+      <label class="full">Project details<textarea name="message" placeholder="A few lines about your business and what you'd like to achieve"></textarea></label>
+      <div class="row full"><small>Opens your email app with your message ready to send.</small><button class="btn btn-grad" type="submit">Send enquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a href="#top" class="brand"><img src="assets/logo.png" alt=""><div>DIAMOND<small>IT SOLUTIONS</small></div></a><p>Custom software, business systems and digital solutions that move growing businesses from paper to platform.</p></div>
+      <div><h5>Company</h5><ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#clients">Clients</a></li></ul></div>
+      <div><h5>Products</h5><ul><li><a href="#products">StayFlow</a></li><li><a href="#products">LabTrack</a></li><li><a href="#products">ProPlan</a></li><li><a href="#products">Nexus AI</a></li></ul></div>
+      <div><h5>Contact</h5><ul><li><a href="mailto:diamond.a.itsolutions@gmail.com">diamond.a.itsolutions@gmail.com</a></li><li><a href="tel:+94768331784">+94 76 833 1784</a></li><li><a href="tel:+94769027227">+94 76 902 7227</a></li><li>Ekala, Sri Lanka</li></ul></div>
+    </div>
+    <div class="fbot"><span>&copy; <span id="yr"></span> Diamond IT Solutions. All rights reserved.</span><a href="#top" class="totop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/94768331784" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.6-8.4z"/></svg>
+</a>
+
+<script>
+(() => {
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // header + mobile menu
+  const hdr = document.getElementById('hdr'), links = document.getElementById('links'), burger = document.getElementById('burger');
+  const onScroll = () => hdr.classList.toggle('solid', scrollY > 30);
+  addEventListener('scroll', onScroll, {passive: true}); onScroll();
+  burger.addEventListener('click', () => { const o = links.classList.toggle('open'); hdr.classList.toggle('menu', o); burger.setAttribute('aria-expanded', o); });
+  links.addEventListener('click', e => { if (e.target.closest('a')) { links.classList.remove('open'); hdr.classList.remove('menu'); burger.setAttribute('aria-expanded', false); } });
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .1, rootMargin: '0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // product tabs
+  const tabs = [...document.querySelectorAll('.tab')], panels = [...document.querySelectorAll('.panel')];
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => { x.classList.toggle('on', x === t); x.setAttribute('aria-selected', x === t); });
+    panels.forEach((p, i) => p.classList.toggle('on', i === +t.dataset.p));
+  }));
+
+  // process stepper (auto-advances until the visitor clicks)
+  const steps = [...document.querySelectorAll('.step')], bars = [...document.querySelectorAll('#bars i')];
+  let cur = 0, timer;
+  const show = n => {
+    cur = n;
+    steps.forEach((s, i) => s.classList.toggle('on', i === n));
+    bars.forEach((b, i) => { b.className = i < n ? 'done' : ''; });
+    void bars[n].offsetWidth; bars[n].className = 'on';
+  };
+  const auto = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show((cur + 1) % steps.length), 4500); };
+  steps.forEach((s, i) => s.addEventListener('click', () => { show(i); clearInterval(timer); }));
+  new IntersectionObserver(([e]) => e.isIntersecting ? auto() : clearInterval(timer)).observe(document.getElementById('steps'));
+
+  // quote form -> email
+  document.getElementById('quote').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const body = `Name: ${f.get('name')}\nCompany: ${f.get('company')}\nContact: ${f.get('contact')}\nInterested in: ${f.get('need')}\n\n${f.get('message')}`;
+    location.href = 'mailto:diamond.a.itsolutions@gmail.com?subject=' + encodeURIComponent('Website enquiry: ' + f.get('need')) + '&body=' + encodeURIComponent(body);
+  });
+
+  // hero network canvas
+  const c = document.getElementById('net'), x = c.getContext('2d');
+  let W, H, pts = [], raf;
+  const size = () => {
+    const r = devicePixelRatio || 1; W = c.offsetWidth; H = c.offsetHeight;
+    c.width = W * r; c.height = H * r; x.setTransform(r, 0, 0, r, 0, 0);
+    const n = Math.min(70, Math.floor(W * H / 16000));
+    pts = Array.from({length: n}, () => ({x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25}));
+  };
+  const draw = () => {
+    x.clearRect(0, 0, W, H);
+    for (const p of pts) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 140) { x.strokeStyle = `rgba(201,166,255,${(1 - d / 140) * .22})`; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }
+    }
+    x.fillStyle = 'rgba(255,143,179,.8)';
+    for (const p of pts) { x.beginPath(); x.arc(p.x, p.y, 1.4, 0, 7); x.fill(); }
+    if (!reduce) raf = requestAnimationFrame(draw);
+  };
+  size(); draw();
+  addEventListener('resize', () => { cancelAnimationFrame(raf); size(); draw(); });
+})();
+</script>
+</body>
+</html>
